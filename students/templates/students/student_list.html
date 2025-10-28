@@ -11,7 +11,15 @@
 <div class="card shadow-sm">
   <div class="card-body p-0">
     {% if students %}
-    <div class="table-responsive">
+    <div class="table-responsive p-3">
+
+      <!-- 🔍 Search query feedback -->
+      {% if query %}
+        <p class="text-muted mb-3">
+          Showing results for: <strong>{{ query }}</strong>
+        </p>
+      {% endif %}
+
       <table class="table mb-0">
         <thead>
           <tr>
@@ -49,7 +57,11 @@
     </div>
     {% else %}
     <div class="p-5 text-center">
-      <p class="mb-2 text-muted">No students available.</p>
+      {% if query %}
+        <p class="mb-2 text-muted">No students found matching "<strong>{{ query }}</strong>".</p>
+      {% else %}
+        <p class="mb-2 text-muted">No students available.</p>
+      {% endif %}
       <a href="{% url 'student_add' %}" class="btn btn-primary">Add your first student</a>
     </div>
     {% endif %}

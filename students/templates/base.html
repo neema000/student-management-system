@@ -34,13 +34,18 @@
       <!-- Collapsible menu -->
       <div class="collapse navbar-collapse" id="siteNavbar">
         <!-- Center Search -->
-        <form class="d-flex mx-auto my-2 my-lg-0" role="search" method="get" action="#">
-          <input class="form-control form-control-sm me-2 rounded-pill" type="search" name="q" placeholder="Search students..." aria-label="Search">
-          <button class="btn btn-sm btn-outline-light rounded-pill px-3" type="submit" disabled>
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-        </form>
-
+        <form class="d-flex mx-auto my-2 my-lg-0" role="search" method="get" action="{% url 'student_list' %}">
+  <input class="form-control form-control-sm me-2 rounded-pill"
+         type="search"
+         name="q"
+         placeholder="Search students by name or roll no..."
+         aria-label="Search"
+          value="{{ query|default:'' }}"
+  >
+  <button class="btn btn-sm btn-outline-light rounded-pill px-3" type="submit">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+</form>
         <!-- Right Side -->
         <ul class="navbar-nav ms-auto">
           {% if user.is_authenticated %}
