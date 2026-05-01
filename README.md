@@ -58,11 +58,13 @@ Features:
 ---------
 - View student list
 - Add new student
-- Simple UI dashboard
-
-Future Enhancements:
---------------------
+- Simple UI 
 - Update/Delete functionality
 - Search students
 - Authentication system
 - REST API integration
+
+Future Enhancements:
+--------------------
+addition of chatbot
+
